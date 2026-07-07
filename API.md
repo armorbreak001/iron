@@ -27,7 +27,7 @@ The seal process follows these general steps:
 - derive an integrity (HMAC) key `keyI` using `saltI` and the password
 - generate a random [initialization vector](http://en.wikipedia.org/wiki/Initialization_vector) `iv`
 - encrypt the serialized object string using `keyE` and `iv`
-- mac the encrypted object along with `saltE` and `iv`
+- mac the encrypted object along with `keyI` and `iv`
 - concatenate `saltE`, `saltI`, `iv`, and the encrypted object into a URI-friendly string
 
 ## Example
